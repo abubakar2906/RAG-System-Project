@@ -7,7 +7,6 @@
 ## run pip install -r requirements.txt to install the required packages
 
 from langchain_community.document_loaders import PyPDFLoader
-from langchain_community.document_loaders import OnlinePDFLoader
 
 doc_path = "./data/BOI.pdf"
 model = "gemma3:1b"
@@ -17,14 +16,14 @@ if doc_path:
     loader = PyPDFLoader(file_path=doc_path)
     data = loader.load()
     print("done loading...")
-else: 
+else:
     print("Upload a PDF file")
 
 content = data[0].page_content
 # print(content[:100])
 
 # END OF PDF INGESTION
- 
+
 # Extract Text from PDF files and split into small chunks
 
 from langchain_ollama import OllamaEmbeddings
@@ -40,7 +39,6 @@ print("done splitting....")
 # print(f"Example chunk: {chunks[0]}")
 
 # ===== Add to vector database ===
-import ollama
 # ollama.pull("nomic-embed-text")
 
 vector_db = Chroma.from_documents(
@@ -50,7 +48,7 @@ vector_db = Chroma.from_documents(
 )
 print("done adding to vector database....")
 
-#Retrieval
+# Retrieval
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_ollama import ChatOllama
@@ -79,6 +77,6 @@ chain = (
 
 # res = chain.invoke("what is the document about?")
 res = chain.invoke("what are the main points as a business owner I should be aware of?")
-#res = chain.invoke(input=("how to report BOI?",))
+# res = chain.invoke(input=("how to report BOI?",))
 
 print(res)

@@ -1,0 +1,14 @@
+# Runtime artifacts
+chroma_db/
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+
+# Linter/formatter caches
+.ruff_cache/
+
+# Editor/OS
+.DS_Store

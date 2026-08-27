@@ -29,8 +29,9 @@ The project ingests a PDF, splits it into chunks, embeds them, stores them in a 
 - `pdf-rag.py` — script-style RAG pipeline example
 - `pdf-rag-clean.py` — cleaner CLI version of the RAG workflow
 - `Modelfile` — Ollama model config
+- `requirements.txt` — pinned Python dependencies
 - `data/` — source PDF(s)
-- `chroma_db/` — persisted vector database (created at runtime)
+- `chroma_db/` — persisted vector database (created at runtime, git-ignored)
 - `README.md` — project documentation
 
 ---
@@ -84,8 +85,6 @@ source .venv/bin/activate     # macOS/Linux
 ```
 
 ### 3) Install dependencies
-
-If you have a `requirements.txt`:
 
 ```bash
 pip install -r requirements.txt
@@ -160,7 +159,6 @@ If your filenames differ, update `DOC_PATH` in the script you run.
 
 ## Future Improvements
 
-- Add `requirements.txt`
 - Add `.env` support for configurable paths/models
 - Add multi-document ingestion
 - Add source citation display in answers

@@ -3,7 +3,9 @@
 import streamlit as st
 import os
 import logging
-from langchain_community.document_loaders import PyPDFLoader  # Changed from UnstructuredPDFLoader
+from langchain_community.document_loaders import (
+    PyPDFLoader,
+)  # Changed from UnstructuredPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import Chroma
 from langchain_ollama import OllamaEmbeddings
@@ -101,9 +103,11 @@ Question: {question}
 
 def main():
     st.set_page_config(page_title="Study Assistant", page_icon="📚")
-    
+
     st.title("📚 Study Assistant")
-    st.markdown("Ask questions about CSC301(Data Structures and Algorithms taught by Dr. Kazeem")
+    st.markdown(
+        "Ask questions about CSC301(Data Structures and Algorithms taught by Dr. Kazeem"
+    )
 
     # Initialize session state for chat history
     if "messages" not in st.session_state:
@@ -118,7 +122,7 @@ def main():
     if user_input := st.chat_input("Ask a question about the document..."):
         # Add user message to chat history
         st.session_state.messages.append({"role": "user", "content": user_input})
-        
+
         with st.chat_message("user"):
             st.markdown(user_input)
 
@@ -144,10 +148,12 @@ def main():
                     response = chain.invoke(user_input)
 
                     st.markdown(response)
-                    
+
                     # Add assistant response to chat history
-                    st.session_state.messages.append({"role": "assistant", "content": response})
-                    
+                    st.session_state.messages.append(
+                        {"role": "assistant", "content": response}
+                    )
+
                 except Exception as e:
                     error_msg = f"An error occurred: {str(e)}"
                     st.error(error_msg)
@@ -167,7 +173,7 @@ def main():
         
         **Model:** gemma3:1b (local)
         """)
-        
+
         if st.button("Clear Chat History"):
             st.session_state.messages = []
             st.rerun()
